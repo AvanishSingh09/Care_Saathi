@@ -1,20 +1,21 @@
 
-import { useState, useRef } from "react";
+import { useState, useRef, useMemo } from "react";
 
 import CommonModal from "../../Components/Common/CommonModal";
 
-import CommonSearchSelect
-  from "../../Components/Common/CommonSearchSelect";
+import CommonSearchSelect from "../../Components/Common/CommonSearchSelect";
 
+import {
+  CommonInput,
+  CommonToggle
+} from "../../Components/Common/CommonFormField";
 
 import {
   StateIcon,
   EditIcon
 } from "../../Components/Common/CommonIcons";
 
-import {
-  showWarning
-} from "../../utils/alert";
+import { showWarning } from "../../utils/alert";
 
 const EMPTY = {
   countryId: "",
@@ -36,137 +37,229 @@ function StateModal({
     () => initial ? { ...initial } : { ...EMPTY }
   );
 
+  const [resetKey, setResetKey] = useState(0);
+
+  // References
   const countryRef = useRef(null);
   const codeRef = useRef(null);
   const nameRef = useRef(null);
   const togRef = useRef(null);
 
-  const countryOptions = countries
-    .filter(c => c.active === true)
-    .map(country => ({
-    value: country.id,
-    label: country.name
-  }));
+  const submittingRef = useRef(false);
 
+  // Only active countries
+  const countryOptions = useMemo(() => {
+
+    return countries
+      .filter(c => c.active === true)
+      .map(country => ({
+        value: country.id,
+        label: country.name
+      }));
+
+  }, [countries]);
+
+  console.table(countries);
+  console.table(countryOptions);
+
+  // Update form fields
   function handleFieldChange(field, value) {
+
     setForm(f => ({
       ...f,
       [field]: value
     }));
+
   }
 
+  // Reset form
   function handleReset() {
+
     setForm({ ...EMPTY });
-    countryRef.current?.focus();
+
+    setResetKey(prev => prev + 1);
+
   }
 
+  // Display warning and stop validation
+  async function fieldWarning(message, ref) {
+
+    await showWarning(message, ref);
+
+    return false;
+
+  }
+
+  // Validation
   async function validate() {
 
-    if (form.countryId === "") {
-      return showWarning(
+    const code = form.code.trim().toUpperCase();
+    const name = form.name.trim().toUpperCase();
+
+    // Country required
+    if (!String(form.countryId ?? "").trim()) {
+
+      return fieldWarning(
         "Please select a Country",
         countryRef
       );
+
     }
 
-    if (!countries.some(c => 
+    // Valid and active country
+    const validCountry = countries.find(c =>
       String(c.id) === String(form.countryId) &&
       c.active === true
-    )) {
-      return showWarning(
-        "Please select a valid Country",
+    );
+
+    if (!validCountry) {
+
+      return fieldWarning(
+        "Please select a valid active Country",
         countryRef
       );
+
     }
 
-    if (!form.code.trim()) {
-      return showWarning(
+    // Check selected country against displayed text
+    const displayedCountry = countryRef.current?.value;
+
+    if (
+      typeof displayedCountry !== "string" ||
+      displayedCountry.trim() !== validCountry.name.trim()
+    ) {
+
+      return fieldWarning(
+        "Please select a Country from the suggestions",
+        countryRef
+      );
+
+    }
+
+    // State code required
+    if (!code) {
+
+      return fieldWarning(
         "State Code is required",
         codeRef
       );
+
     }
 
-    if (!/^[A-Z]+$/.test(form.code)) {
-      return showWarning(
+    // State code letters only
+    if (!/^[A-Z]+$/.test(code)) {
+
+      return fieldWarning(
         "State Code must contain only letters",
         codeRef
       );
+
     }
 
-    if (form.code.length > 3) {
-      return showWarning(
+    // Maximum length
+    if (code.length > 3) {
+
+      return fieldWarning(
         "Maximum 3 characters allowed",
         codeRef
       );
+
     }
 
-    if (!form.name.trim()) {
-      return showWarning(
+    // State name required
+    if (!name) {
+
+      return fieldWarning(
         "State Name is required",
         nameRef
       );
+
     }
 
-    if (!/^[A-Z ]+$/.test(form.name.trim())) {
-      return FieldWarning(
+    // State name validation
+    if (!/^[A-Z ]+$/.test(name)) {
+
+      return fieldWarning(
         "State Name must contain only letters and spaces",
         nameRef
       );
+
     }
 
+    // Exclude current record during editing
     const excludeId =
-      mode === "edit" ? initial.id : null;
+      mode === "edit" ? String(initial.id) : null;
 
+    // Duplicate state code
     const duplicateCode = data.some(row =>
-      row.id !== excludeId &&
-      row.countryId === form.countryId &&
-      row.code.trim().toUpperCase() ===
-        form.code.trim().toUpperCase()
+      String(row.id) !== excludeId &&
+      String(row.countryId) === String(form.countryId) &&
+      row.code.trim().toUpperCase() === code
     );
 
     if (duplicateCode) {
-      return FieldWarning(
+
+      return fieldWarning(
         "State Code already exists in this Country",
         codeRef
       );
+
     }
 
+    // Duplicate state name
     const duplicateName = data.some(row =>
-      row.id !== excludeId &&
-      row.countryId === form.countryId &&
-      row.name.trim().toUpperCase() ===
-        form.name.trim().toUpperCase()
+      String(row.id) !== excludeId &&
+      String(row.countryId) === String(form.countryId) &&
+      row.name.trim().toUpperCase() === name
     );
 
     if (duplicateName) {
-      return FieldWarning(
+
+      return fieldWarning(
         "State Name already exists in this Country",
         nameRef
       );
+
     }
 
     return true;
+
   }
 
+  // Submit form
   async function handleSubmit(e) {
 
     e.preventDefault();
 
-    const isValid = await validate();
+    if (submittingRef.current) return;
 
-    if (!isValid) return;
+    submittingRef.current = true;
 
-    onSave({
-      countryId: form.countryId,
-      code: form.code.trim().toUpperCase(),
-      name: form.name.trim().toUpperCase(),
-      active: form.active
-    });
+    try {
+
+      const isValid = await validate();
+
+      if (isValid !== true) return;
+
+      await onSave({
+        countryId: form.countryId,
+        code: form.code.trim().toUpperCase(),
+        name: form.name.trim().toUpperCase(),
+        active: form.active
+      });
+
+    } finally {
+
+      submittingRef.current = false;
+
+    }
+
   }
 
   return (
 
     <CommonModal
+      noValidate
       title={mode === "add" ? "Add State" : "Edit State"}
       Icon={mode === "add" ? StateIcon : EditIcon}
       onClose={onClose}
@@ -177,30 +270,21 @@ function StateModal({
       }
     >
 
-   <div className="form-group">
-   <label
-    htmlFor="country"
-    className="form-label"
-    >
-    Country <span>*</span>
-  </label>
       <CommonSearchSelect
+        key={resetKey}
         id="country"
+        label="Country"
+        required
+        autoFocus
         value={form.countryId}
         options={countryOptions}
         inputRef={countryRef}
         placeholder="Search Country..."
         onChange={val =>
-          handleFieldChange(
-            "countryId",
-            val === "" ? "" : Number(val)
-          )
+          handleFieldChange("countryId", val)
         }
       />
-    </div>
 
-             
-            
       <CommonInput
         label="State Code"
         value={form.code}
@@ -214,10 +298,15 @@ function StateModal({
           handleFieldChange("code", val)
         }
         onKeyDown={e => {
+
           if (e.key === "Enter") {
+
             e.preventDefault();
+
             nameRef.current?.focus();
+
           }
+
         }}
       />
 
@@ -234,10 +323,15 @@ function StateModal({
           handleFieldChange("name", val)
         }
         onKeyDown={e => {
+
           if (e.key === "Enter") {
+
             e.preventDefault();
+
             togRef.current?.focus();
+
           }
+
         }}
       />
 
@@ -253,6 +347,7 @@ function StateModal({
     </CommonModal>
 
   );
+
 }
 
-export {StateModal};
+export { StateModal };

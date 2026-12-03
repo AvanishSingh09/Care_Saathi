@@ -9,25 +9,19 @@ function CommonPageHeader({
 }) {
   return (
     <div className="page-header">
-
       <div className="page-title">
-        <Icon size={22} />
-        {title}
+        <div className="flex size-10 items-center justify-center rounded-xl bg-teal-500/10 text-teal-700 ring-1 ring-teal-500/20">
+          {Icon && <Icon size={20} />}
+        </div>
+        <h1 className="text-xl font-bold tracking-tight text-slate-900">
+          {title}
+        </h1>
       </div>
 
       <div className="header-actions">
-
-        <ExportButton
-          onClick={onExport}
-        />
-
-        <AddButton
-          onClick={onAdd}
-          label={addLabel}
-        />
-
+        <ExportButton onClick={onExport} />
+        <AddButton onClick={onAdd} label={addLabel} />
       </div>
-
     </div>
   );
 }
