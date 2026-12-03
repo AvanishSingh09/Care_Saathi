@@ -1,0 +1,132 @@
+.sidebar {
+  height: 100vh;
+  background-color: #032733;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: width 0.3s ease;
+}
+
+.sidebar.expanded {
+  width: 220px;
+}
+
+.sidebar.collapsed {
+  width: 90px;
+}
+
+/* Logo */
+
+.sidebar-logo {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #12404d;
+  white-space: nowrap;
+}
+
+.sidebar-logo h1 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  margin: 0;
+  color: white;
+}
+
+.sidebar-logo p {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-align: center;
+  margin: 5px 0 0;
+  color: #b5d0d8;
+}
+
+/* Navigation */
+
+.sidebar-nav {
+  padding: 16px 12px;
+}
+
+/* Masters Button */
+
+.sidebar-menu {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background-color: #021e29;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sidebar-menu:hover {
+  background-color: #073c4c;
+}
+
+.sidebar-menu svg {
+  flex-shrink: 0;
+  color: #94aebf;
+}
+
+.menu-arrow {
+  margin-left: auto;
+}
+
+/* Submenu */
+
+.sidebar-submenu {
+  margin-top: 8px;
+  margin-left: 20px;
+  padding-left: 15px;
+  border-left: 1px solid #174653;
+}
+
+/* Country Master */
+
+.submenu-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 14px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: #94b2c7;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.submenu-item:hover {
+  background-color: #073c4c;
+  color: white;
+}
+
+.submenu-item.active {
+  background-color: #063e4e;
+  color: white;
+}
+
+.submenu-item.active svg {
+  color: #00d4ee;
+}
+
+/* Collapsed Sidebar */
+
+.sidebar.collapsed .sidebar-menu {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  margin: 0 auto;
+  justify-content: center;
+  border-radius: 10px;
+}
