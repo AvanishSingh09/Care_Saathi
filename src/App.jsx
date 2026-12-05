@@ -1,32 +1,47 @@
 import Navbar from './Components/Navbar';
 import Sidebar from './Components/Sidebar';
 import CountryMaster from './pages/CountryMaster/CountryMaster';
-import {StateMaster} from './pages/StateMaster/StateMaster';
+import { StateMaster } from './pages/StateMaster/StateMaster';
 import Footer from './Components/Footer';
 import './App.css';
-import { useState } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
 
-function App() {
-  const [isOpen, setIsOpen] = useState(false);
-  function toggleSidebar() {
-    setIsOpen(prev => !prev);
+import {
+  SidebarProvider,
+  useSidebar
+} from "@/Components/ui/shadcnsidebar";
+
+import {
+  Routes,
+  Route,
+  Navigate
+} from "react-router-dom";
+
+function AppContent() {
+  const { open, setOpen } = useSidebar();
+
+  function closeSidebar() {
+    if (open) setOpen(false);
   }
- 
 
   return (
     <div className="app-wrapper">
-      <Navbar toggleSidebar={toggleSidebar}  isOpen={isOpen}/>
-      <div className="layout">
-        <Sidebar isOpen={isOpen} setIsOpen={setIsOpen} />
-        <div className="content-area">
-            <Routes>
 
+      <div onClickCapture={closeSidebar}>
+        <Navbar />
+      </div>
+
+      <div className="layout">
+
+        <Sidebar />
+
+        <div
+          className="content-area"
+          onClickCapture={closeSidebar}
+        >
+          <Routes>
             <Route
               path="/"
-              element={
-                <Navigate to="/country-master" replace />
-              }
+              element={<Navigate to="/country-master" replace />}
             />
 
             <Route
@@ -43,13 +58,29 @@ function App() {
               path="*"
               element={<h2>404 - Page Not Found</h2>}
             />
-
           </Routes>
-
         </div>
+
       </div>
-    <Footer />
-  </div>
+
+      <div onClickCapture={closeSidebar}>
+        <Footer />
+      </div>
+
+    </div>
+  );
+}
+
+
+
+function App() {
+  return (
+    <SidebarProvider
+      defaultOpen={false}
+      className="w-full min-h-screen"
+    >
+      <AppContent />
+    </SidebarProvider>
   );
 }
 

@@ -1,58 +1,74 @@
 import { useState } from 'react';
+
 import {
   FiSettings,
   FiChevronDown,
   FiChevronRight
 } from 'react-icons/fi';
+
 import {
   GlobeIcon,
   MapIcon
 } from "./Common/CommonIcons";
+
 import { NavLink } from "react-router-dom";
 import { Separator } from "@/components/ui/separator";
-import './Sidebar.css';
+import { useSidebar } from "@/Components/ui/shadcnsidebar";
 
-function Sidebar({ isOpen, setIsOpen }) {
+function Sidebar() {
+
   const [mastersOpen, setMastersOpen] = useState(false);
 
+  const { open, setOpen } = useSidebar();
+
   function handleMastersToggle() {
-    if (!isOpen) {
-      setIsOpen(true);
+    if (!open) {
+      setOpen(true);
       setMastersOpen(true);
       return;
     }
+
     setMastersOpen(prev => !prev);
   }
 
   return (
-    <aside className={`sidebar ${isOpen ? 'expanded' : 'collapsed'}`}>
+    <aside
+      className={`sidebar ${open ? 'expanded' : 'collapsed'}`}
+    >
+
       {/* Logo Section */}
+
       <div className="sidebar-logo">
-        {isOpen ? (
+        {open ? (
           <div className="text-center">
             <h1>CareSaathi</h1>
             <p>Care Beyond Distance</p>
           </div>
         ) : (
-          <h2 className="text-lg font-bold tracking-wider text-teal-300">CS</h2>
+          <h2 className="text-lg font-bold tracking-wider text-teal-300">
+            CS
+          </h2>
         )}
       </div>
 
       <Separator className="bg-white/10" />
 
       {/* Navigation Section */}
+
       <nav className="sidebar-nav">
+
         {/* Masters Section */}
+
         <button
           type="button"
           className="sidebar-menu"
           onClick={handleMastersToggle}
-          aria-expanded={isOpen && mastersOpen}
+          aria-expanded={open && mastersOpen}
           title="Masters"
         >
           <FiSettings size={18} />
 
-          {isOpen && (
+          {open && (
             <>
               <span>Masters</span>
 
@@ -66,10 +82,13 @@ function Sidebar({ isOpen, setIsOpen }) {
         </button>
 
         {/* Masters Submenu */}
-        {isOpen && mastersOpen && (
+
+        {open && mastersOpen && (
           <div className="sidebar-submenu">
+
             <NavLink
               to="/country-master"
+              onClick={() => setOpen(false)}
               className={({ isActive }) =>
                 `submenu-item ${isActive ? "active" : ""}`
               }
@@ -80,6 +99,7 @@ function Sidebar({ isOpen, setIsOpen }) {
 
             <NavLink
               to="/state-master"
+              onClick={() => setOpen(false)}
               className={({ isActive }) =>
                 `submenu-item ${isActive ? "active" : ""}`
               }
@@ -87,6 +107,7 @@ function Sidebar({ isOpen, setIsOpen }) {
               <MapIcon size={16} />
               <span>State Master</span>
             </NavLink>
+
           </div>
         )}
       </nav>

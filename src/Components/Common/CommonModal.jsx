@@ -50,7 +50,7 @@ function CommonModal({
 
         <DialogPrimitive.Popup
           data-slot="dialog-content"
-          className="fixed top-1/2 left-1/2 z-50 w-full max-w-[440px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-slate-200 bg-card text-card-foreground shadow-2xl outline-none animate-in fade-in-0 zoom-in-95 duration-150"
+          className="fixed top-1/2 left-1/2 z-50 w-full max-w-[440px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-slate-200 bg-card text-card-foreground shadow-2xl outline-none animate-in fade-in-0 zoom-in-95 duration-150"
         >
           <DialogHeader className="flex flex-row items-center justify-between px-6 py-4">
             <DialogTitle className="flex items-center gap-2.5 text-base font-bold text-slate-900">

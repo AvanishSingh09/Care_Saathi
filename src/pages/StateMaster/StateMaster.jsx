@@ -53,7 +53,7 @@ const COLS = [
   { key: "countryName", label: "COUNTRY NAME" },
   { key: "code", label: "STATE CODE" },
   { key: "name", label: "STATE NAME" },
-  { key: "active", label: "ACTIVE" },
+  { key: "active", label: "STATUS" },
   { key: "createdDate", label: "CREATED DATE" },
   { key: "modifiedDate", label: "MODIFIED DATE" }
 ];

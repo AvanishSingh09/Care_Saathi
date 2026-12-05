@@ -3,22 +3,17 @@ import { FiBell, FiMaximize } from "react-icons/fi";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
+import {
+  SidebarTrigger,
+  useSidebar
+} from "@/Components/ui/shadcnsidebar";
 
 function Navbar({ toggleSidebar, isOpen }) {
+  const { open } = useSidebar();
   return (
     <header className="navbar">
       <div className="navbar-brand">
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="toggle-btn text-slate-200 hover:bg-white/10 hover:text-white rounded-lg"
-          onClick={toggleSidebar}
-          aria-expanded={isOpen}
-          aria-label="Toggle sidebar"
-        >
-          <FaBars size={18} />
-        </Button>
+        {!open && <SidebarTrigger />}
         <span className="hidden sm:inline-block text-sm font-semibold tracking-wide text-slate-100">
           CareSaathi Admin
         </span>

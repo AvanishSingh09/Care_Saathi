@@ -22,7 +22,7 @@ const ROWS_OPTIONS  = [5, 10, 25, 50];
 const COLS = [
   { key: 'code',         label: 'COUNTRY CODE'  },
   { key: 'name',         label: 'COUNTRY NAME'  },
-  { key: 'active',       label: 'ACTIVE'        },
+  { key: 'active',       label: 'STATUS'        },
   { key: 'createdDate',  label: 'CREATED DATE'  },          
   { key: 'modifiedDate', label: 'MODIFIED DATE' },
 ];

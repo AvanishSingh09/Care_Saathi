@@ -18,37 +18,46 @@ function CountryModal({ mode, initial, onSave, onClose ,data }) {
   useEffect(() => { setForm(initial || EMPTY); setErrors({}); }, [initial]);
 
   function validate() {
-
   const code = form.code.trim().toUpperCase();
   const name = form.name.trim().toUpperCase();
 
-  if (!form.code.trim()) {
+  // Country Code required
+  if (!code) {
     Swal.fire({
       icon: "warning",
       title: "Validation Error",
-      text: "Country Code is required."
-    }).then(() => {
-    codeRef.current?.focus();
-  });;
+      text: "Country Code is required.",
+      returnFocus: false,
+      didClose: () => {
+        codeRef.current?.focus();
+      }
+    });
 
     return false;
   }
 
-  if (!form.name.trim()) {
+  // Country Name required
+  if (!name) {
     Swal.fire({
       icon: "warning",
       title: "Validation Error",
-      text: "Country Name is required."
-    }).then(() => {
-    nameRef.current?.focus();
-  });;  
+      text: "Country Name is required.",
+      returnFocus: false,
+      didClose: () => {
+        nameRef.current?.focus();
+      }
+    });
+
     return false;
   }
-     const excludeId = mode === "edit" ? String(initial.id) : null;
 
-  // 5. Duplicate Country Code
+  const excludeId =
+    mode === "edit" ? String(initial.id) : null;
+
+  // Duplicate Country Code
   const duplicateCode = data.some(row =>
     String(row.id) !== excludeId &&
+    //  row.active === true &&
     row.code.trim().toUpperCase() === code
   );
 
@@ -57,17 +66,19 @@ function CountryModal({ mode, initial, onSave, onClose ,data }) {
       icon: "warning",
       title: "Duplicate Record",
       text: "Country Code already exists.",
-      returnFocus: false
-    }).then(() => {
-      codeRef.current?.focus();
+      returnFocus: false,
+      didClose: () => {
+        codeRef.current?.focus();
+      }
     });
 
     return false;
   }
 
-  // 6. Duplicate Country Name
+  // Duplicate Country Name
   const duplicateName = data.some(row =>
     String(row.id) !== excludeId &&
+    //  row.active === true &&
     row.name.trim().toUpperCase() === name
   );
 
@@ -76,15 +87,16 @@ function CountryModal({ mode, initial, onSave, onClose ,data }) {
       icon: "warning",
       title: "Duplicate Record",
       text: "Country Name already exists.",
-      returnFocus: false
-    }).then(() => {
-      nameRef.current?.focus();
+      returnFocus: false,
+      didClose: () => {
+        nameRef.current?.focus();
+      }
     });
 
     return false;
   }
-       
- return true; 
+
+  return true;
 }
 
   function handleSubmit(e) {

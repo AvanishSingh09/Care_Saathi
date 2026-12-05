@@ -1,4 +1,5 @@
 import { ExportButton, AddButton } from "./CommonControl";
+import { cn } from "@/lib/utils";
 
 function CommonPageHeader({
   title,
@@ -8,12 +9,19 @@ function CommonPageHeader({
   addLabel
 }) {
   return (
-    <div className="page-header">
+   <div
+  className={cn(
+    "page-header",
+    "flex w-full items-center justify-between",
+    "rounded-lg border border-slate-800",
+    "bg-[#0f293a] px-5 py-4 mb-4"
+  )}
+>
       <div className="page-title">
         <div className="flex size-10 items-center justify-center rounded-xl bg-teal-500/10 text-teal-700 ring-1 ring-teal-500/20">
           {Icon && <Icon size={20} />}
         </div>
-        <h1 className="text-xl font-bold tracking-tight text-slate-900">
+        <h1 className="text-white font-bold tracking-tight text-slate-900">
           {title}
         </h1>
       </div>

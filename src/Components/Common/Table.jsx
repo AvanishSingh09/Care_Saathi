@@ -109,7 +109,7 @@ function CommonTable({
                           className="gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700"
                         >
                           <span className="size-1.5 rounded-full bg-emerald-500" />
-                          True
+                          Active
                         </Badge>
                       ) : (
                         <Badge
@@ -117,7 +117,7 @@ function CommonTable({
                           className="gap-1.5 rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700"
                         >
                           <span className="size-1.5 rounded-full bg-red-500" />
-                          False
+                          Inactive
                         </Badge>
                       )
                     ) : c.key === "name" ? (
