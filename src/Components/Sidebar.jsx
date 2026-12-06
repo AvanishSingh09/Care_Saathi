@@ -1,35 +1,75 @@
-import { useState } from 'react';
+import { useState,useMemo } from 'react';
 
 import {
-  FiSettings,
   FiChevronDown,
   FiChevronRight
 } from 'react-icons/fi';
 
-import {
-  GlobeIcon,
-  MapIcon
-} from "./Common/CommonIcons";
-
 import { NavLink } from "react-router-dom";
 import { Separator } from "@/components/ui/separator";
 import { useSidebar } from "@/Components/ui/shadcnsidebar";
+import CommonSearch from "./Common/CommonSearch";
+import sidebarItems from "../utils/SideBarItems";
 
 function Sidebar() {
 
-  const [mastersOpen, setMastersOpen] = useState(false);
+ const [activeSection, setActiveSection] = useState(null);
+
+  const [search, setSearch] = useState("");
 
   const { open, setOpen } = useSidebar();
 
-  function handleMastersToggle() {
-    if (!open) {
-      setOpen(true);
-      setMastersOpen(true);
-      return;
-    }
+  const filteredItems = useMemo(() => {
 
-    setMastersOpen(prev => !prev);
+  const query = search.trim().toLowerCase();
+
+  if (!query) return sidebarItems;
+
+  return sidebarItems
+    .map(item => {
+
+      if (item.label.toLowerCase().includes(query)) {
+        return item;
+      }
+
+      const matchedChildren = item.children?.filter(
+        child =>
+          child.label.toLowerCase().includes(query)
+      );
+
+      if (matchedChildren?.length) {
+        return {
+          ...item,
+          children: matchedChildren
+        };
+      }
+
+      return null;
+
+    })
+    .filter(Boolean);
+
+}, [search]);
+
+  function handleSectionToggle(sectionId) {
+
+  if (!open) {
+    setOpen(true);
+    setActiveSection(sectionId);
+    return;
   }
+
+  setActiveSection(prev =>
+    prev === sectionId ? null : sectionId
+  );
+}
+
+   
+  function handlePageSelect() {
+    setOpen(false);
+    setSearch("");
+  }
+
 
   return (
     <aside
@@ -53,62 +93,145 @@ function Sidebar() {
 
       <Separator className="bg-white/10" />
 
+
+       {/* searchbar */}  
+
+       {open && (
+        <div className="sidebar-search">
+
+          <CommonSearch
+            value={search}
+            onChange={setSearch}
+            placeholder="Search modules..."
+          />
+
+        </div>
+      )}
+      
+
       {/* Navigation Section */}
 
       <nav className="sidebar-nav">
 
-        {/* Masters Section */}
+       
+        {filteredItems.map(item => {
 
-        <button
-          type="button"
-          className="sidebar-menu"
-          onClick={handleMastersToggle}
-          aria-expanded={open && mastersOpen}
-          title="Masters"
-        >
-          <FiSettings size={18} />
+          const Icon = item.icon;
 
-          {open && (
-            <>
-              <span>Masters</span>
+          const hasChildren = Boolean(item.children?.length);
 
-              {mastersOpen ? (
-                <FiChevronDown className="menu-arrow" />
+          const isExpanded =
+            activeSection === item.id ||
+            (search.trim() !== "" && hasChildren);
+
+          return (
+
+            <div
+              key={item.id}
+              className="sidebar-section"
+            >
+
+              {/* Main Section */}
+
+              {item.children ? (
+
+                <button
+                  type="button"
+                  className={`sidebar-menu ${
+                    open && isExpanded ? "active" : ""
+                  }`}
+                  onClick={() =>
+                    handleSectionToggle(item.id)
+                  }
+                  aria-expanded={open && isExpanded}
+                  title={item.label}
+                  disabled={!hasChildren}
+                >
+
+                  <Icon size={18} />
+
+                  {open && (
+                    <>
+                      <span>{item.label}</span>
+
+                      {isExpanded ? (
+                        <FiChevronDown className="menu-arrow" />
+                      ) : (
+                        <FiChevronRight className="menu-arrow" />
+                      )}
+                    </>
+                  )}
+
+                </button>
+
               ) : (
-                <FiChevronRight className="menu-arrow" />
+
+                <NavLink
+                  to={item.path}
+                  onClick={handlePageSelect}
+                  title={item.label}
+                  className={({ isActive }) =>
+                    `sidebar-menu ${isActive ? "active" : ""}`
+                  }
+                >
+
+                  <Icon size={18} />
+
+                  {open && <span>{item.label}</span>}
+
+                </NavLink>
+
               )}
-            </>
-          )}
-        </button>
 
-        {/* Masters Submenu */}
 
-        {open && mastersOpen && (
-          <div className="sidebar-submenu">
+              {/* Submenu */}
 
-            <NavLink
-              to="/country-master"
-              onClick={() => setOpen(false)}
-              className={({ isActive }) =>
-                `submenu-item ${isActive ? "active" : ""}`
-              }
-            >
-              <GlobeIcon size={16} />
-              <span>Country Master</span>
-            </NavLink>
+              {open && isExpanded && hasChildren && (
 
-            <NavLink
-              to="/state-master"
-              onClick={() => setOpen(false)}
-              className={({ isActive }) =>
-                `submenu-item ${isActive ? "active" : ""}`
-              }
-            >
-              <MapIcon size={16} />
-              <span>State Master</span>
-            </NavLink>
+                <div className="sidebar-submenu">
 
-          </div>
+                  {item.children.map(child => {
+
+                    const ChildIcon = child.icon;
+
+                    return (
+
+                      <NavLink
+                        key={child.id}
+                        to={child.path}
+                        onClick={handlePageSelect}
+                        className={({ isActive }) =>
+                          `submenu-item ${
+                            isActive ? "active" : ""
+                          }`
+                        }
+                      >
+
+                        {ChildIcon && (
+                          <ChildIcon size={16} />
+                        )}
+
+                        <span>{child.label}</span>
+
+                      </NavLink>
+
+                    );
+
+                  })}
+
+                </div>
+
+              )}
+
+            </div>
+               );
+
+        })}
+
+         {open && filteredItems.length === 0 && (
+          <p className="sidebar-empty">
+            No modules found
+          </p>
         )}
       </nav>
     </aside>
