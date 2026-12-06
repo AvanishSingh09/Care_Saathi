@@ -21,7 +21,9 @@ function Sidebar() {
 
   const filteredItems = useMemo(() => {
 
-  const query = search.trim().toLowerCase();
+  const query = open
+  ? search.trim().toLowerCase()
+  : "";
 
   if (!query) return sidebarItems;
 
@@ -49,7 +51,7 @@ function Sidebar() {
     })
     .filter(Boolean);
 
-}, [search]);
+}, [search,open]);
 
   function handleSectionToggle(sectionId) {
 
@@ -65,7 +67,8 @@ function Sidebar() {
 }
 
    
-  function handlePageSelect() {
+  function handlePageSelect(sectionId = null) {
+    setActiveSection(sectionId);
     setOpen(false);
     setSearch("");
   }

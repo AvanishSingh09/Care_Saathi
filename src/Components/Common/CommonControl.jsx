@@ -1,4 +1,4 @@
-import { ExportIcon, PlusIcon } from "./CommonIcons";
+import { ExportIcon, PlusIcon, SaveIcon } from "./CommonIcons";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -91,9 +91,31 @@ function AddButton({ onClick, label }) {
   );
 }
 
+
+function SaveButton({
+  onClick,
+  label = "Save",
+  disabled = false
+}) {
+  return (
+    <button
+      type="button"
+      className="btn btn-save"
+      onClick={onClick}
+      disabled={disabled}
+    >
+      <SaveIcon size={16} />
+
+      {label}
+
+    </button>
+  );
+}
+
 export {
   CommonSelect,
   TotalRecords,
   ExportButton,
-  AddButton
+  AddButton,
+  SaveButton
 };
