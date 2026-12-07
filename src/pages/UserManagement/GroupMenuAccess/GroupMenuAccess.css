@@ -1,0 +1,53 @@
+/* ─── Group Menu Access Page ────────────────── */
+
+.group-menu-access {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* ─── Permission Header ────────────────────── */
+
+.group-menu-access .page-header--permission {
+  background: linear-gradient(
+    90deg,
+    #0b2538 0%,
+    #0f2f45 100%
+  );
+
+  color: #ffffff;
+
+  padding: 16px 20px;
+  margin-bottom: 0;
+
+  border-radius: 12px;
+  box-sizing: border-box;
+
+  gap: 16px;
+}
+
+.page-header--permission .page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-header--permission .page-title > svg {
+  color: #5eead4;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.page-header--permission .page-title-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.page-header--permission .page-description {
+  font-size: 12px;
+  color: #cbd5e1;
+}

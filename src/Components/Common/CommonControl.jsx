@@ -95,7 +95,7 @@ function AddButton({ onClick, label }) {
 function SaveButton({
   onClick,
   label = "Save",
-  disabled = false
+  disabled = false  
 }) {
   return (
     <button

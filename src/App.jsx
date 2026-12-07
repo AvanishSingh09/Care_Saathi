@@ -2,6 +2,7 @@ import Navbar from './Components/Navbar';
 import Sidebar from './Components/Sidebar';
 import CountryMaster from './pages/CountryMaster/CountryMaster';
 import { StateMaster } from './pages/StateMaster/StateMaster';
+import GroupMenuAccess from "./pages/UserManagement/GroupMenuAccess/GroupMenuAccess";
 import Footer from './Components/Footer';
 import './App.css';
 
@@ -52,6 +53,11 @@ function AppContent() {
             <Route
               path="/state-master"
               element={<StateMaster />}
+            />
+            
+            <Route
+              path="/group-menu-access"
+              element={<GroupMenuAccess />}
             />
 
             <Route
