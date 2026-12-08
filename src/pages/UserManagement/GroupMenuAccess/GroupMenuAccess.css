@@ -51,3 +51,169 @@
   font-size: 12px;
   color: #cbd5e1;
 }
+
+.permission-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.permission-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+}
+
+.permission-table thead {
+  background: #0b2538;
+  color: white;
+}
+
+.permission-table th {
+  padding: 12px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.permission-table th:first-child {
+  text-align: left;
+  min-width: 220px;
+}
+
+.permission-module-row {
+  background-color: #e8f4f3;
+}
+
+.permission-module-row td {
+  padding: 10px 14px;
+}
+
+.permission-module-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+.submenu-count {
+  font-size: 11px;
+  font-weight: 400;
+  color: #64748b;
+}
+
+.permission-page-row td {
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.permission-page-row:hover {
+  background-color: var(--muted);
+}
+
+.permission-page-row td:first-child {
+  text-align: left;
+}
+
+.permission-page-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 16px;
+  font-size: 13px;
+}
+
+.permission-dot {
+  width: 6px;
+  height: 6px;
+  background: #0d9488;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.select-row-btn {
+  padding: 5px 10px;
+  border: 1px solid #0d9488;
+  border-radius: 5px;
+  color: #0d9488;
+  background: transparent;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.select-row-btn:hover:not(:disabled) {
+  background: #0d9488;
+  color: white;
+}
+
+.select-row-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Checkbox container */
+.common-checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Unchecked checkbox */
+.common-checkbox [data-slot="checkbox"] {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px;
+  border: 1.5px solid #94a3b8 !important;
+  border-radius: 4px;
+  background-color: #ffffff !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+}
+
+/* Checked checkbox */
+.common-checkbox [data-state="checked"],
+.common-checkbox [data-checked],
+.common-checkbox [aria-checked="true"] {
+  background-color: #0d9488 !important;
+  border-color: #0d9488 !important;
+  color: #ffffff !important;
+}
+
+/* Checkmark icon */
+.common-checkbox [data-slot="checkbox-indicator"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff !important;
+}
+
+.common-checkbox svg {
+  width: 14px !important;
+  height: 14px !important;
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  stroke-width: 2.5;
+}
+
+/* Hover effect */
+.common-checkbox [data-slot="checkbox"]:hover {
+  border-color: #0d9488 !important;
+}
+
+/* Disabled checkbox */
+.common-checkbox [data-slot="checkbox"]:disabled,
+.common-checkbox [data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

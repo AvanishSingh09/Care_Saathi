@@ -5,6 +5,7 @@ import { StateMaster } from './pages/StateMaster/StateMaster';
 import GroupMenuAccess from "./pages/UserManagement/GroupMenuAccess/GroupMenuAccess";
 import Footer from './Components/Footer';
 import './App.css';
+import { PermissionProvider } from "./context/PermissionContext";
 
 import {
   SidebarProvider,
@@ -81,12 +82,18 @@ function AppContent() {
 
 function App() {
   return (
-    <SidebarProvider
-      defaultOpen={false}
-      className="w-full min-h-screen"
-    >
-      <AppContent />
-    </SidebarProvider>
+    <PermissionProvider>
+
+      <SidebarProvider
+        defaultOpen={false}
+        className="w-full min-h-screen"
+      >
+
+        <AppContent />
+
+      </SidebarProvider>
+
+    </PermissionProvider>
   );
 }
 
