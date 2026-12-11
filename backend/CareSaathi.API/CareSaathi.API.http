@@ -1,0 +1,30 @@
+@baseUrl = http://localhost:5000
+
+### Get all countries
+GET {{baseUrl}}/api/country
+
+### Insert country
+POST {{baseUrl}}/api/country
+Content-Type: application/json
+
+{
+    "code": "IN",
+    "name": "ASIA",
+    "active": true
+}
+
+### Get country by ID
+GET {{baseUrl}}/api/country/1
+
+### Update country
+PUT {{baseUrl}}/api/country/1
+Content-Type: application/json
+
+{
+    "code": "IND",
+    "name": "INDIA",
+    "active": false
+}
+
+### Delete country
+DELETE {{baseUrl}}/api/country/2
