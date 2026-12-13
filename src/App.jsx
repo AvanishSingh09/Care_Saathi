@@ -1,10 +1,13 @@
-import Navbar from './Components/Navbar';
-import Sidebar from './Components/Sidebar';
-import CountryMaster from './pages/CountryMaster/CountryMaster';
-import { StateMaster } from './pages/StateMaster/StateMaster';
+import Navbar from "./Components/Navbar";
+import Sidebar from "./Components/Sidebar";
+import Footer from "./Components/Footer";
+
+import CountryMaster from "./pages/CountryMaster/CountryMaster";
+import { StateMaster } from "./pages/StateMaster/StateMaster";
 import GroupMenuAccess from "./pages/UserManagement/GroupMenuAccess/GroupMenuAccess";
-import Footer from './Components/Footer';
-import './App.css';
+
+import Login from "./Pages/Auth/Login";
+
 import { PermissionProvider } from "./context/PermissionContext";
 
 import {
@@ -15,10 +18,16 @@ import {
 import {
   Routes,
   Route,
-  Navigate
+  Outlet
 } from "react-router-dom";
 
+import "./App.css";
+
+
+/* ─── Dashboard Content ───────────────────── */
+
 function AppContent() {
+
   const { open, setOpen } = useSidebar();
 
   function closeSidebar() {
@@ -40,32 +49,7 @@ function AppContent() {
           className="content-area"
           onClickCapture={closeSidebar}
         >
-          <Routes>
-            <Route
-              path="/"
-              element={<Navigate to="/country-master" replace />}
-            />
-
-            <Route
-              path="/country-master"
-              element={<CountryMaster />}
-            />
-
-            <Route
-              path="/state-master"
-              element={<StateMaster />}
-            />
-            
-            <Route
-              path="/group-menu-access"
-              element={<GroupMenuAccess />}
-            />
-
-            <Route
-              path="*"
-              element={<h2>404 - Page Not Found</h2>}
-            />
-          </Routes>
+          <Outlet />
         </div>
 
       </div>
@@ -79,19 +63,60 @@ function AppContent() {
 }
 
 
+/* ─── Dashboard Layout ───────────────────── */
+
+function DashboardLayout() {
+  return (
+    <SidebarProvider
+      defaultOpen={false}
+      className="w-full min-h-screen"
+    >
+      <AppContent />
+    </SidebarProvider>
+  );
+}
+
+
+/* ─── Application Routes ──────────────────── */
 
 function App() {
   return (
     <PermissionProvider>
 
-      <SidebarProvider
-        defaultOpen={false}
-        className="w-full min-h-screen"
-      >
+      <Routes>
 
-        <AppContent />
+        {/* Landing / Login Page */}
+        <Route path="/" element={<Login />} />
 
-      </SidebarProvider>
+        <Route path="/login" element={<Login />} />
+
+        {/* Dashboard Pages */}
+        <Route element={<DashboardLayout />}>
+
+          <Route
+            path="/country-master"
+            element={<CountryMaster />}
+          />
+
+          <Route
+            path="/state-master"
+            element={<StateMaster />}
+          />
+
+          <Route
+            path="/group-menu-access"
+            element={<GroupMenuAccess />}
+          />
+
+        </Route>
+
+        {/* Invalid Route */}
+        <Route
+          path="*"
+          element={<h2>404 - Page Not Found</h2>}
+        />
+
+      </Routes>
 
     </PermissionProvider>
   );

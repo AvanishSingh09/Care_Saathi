@@ -1,0 +1,783 @@
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+.cs-login-page {
+  --login-primary: #0d9488;
+  --login-primary-dark: #0f766e;
+  --login-heading: #0b2538;
+  --login-text: #334155;
+  --login-muted: #64748b;
+  --login-border: #dce3e7;
+
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+
+  width: 100%;
+  height: 100dvh;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  background: #f8fafc;
+  font-family: inherit;
+}
+
+.cs-login-page * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   LEFT BRANDING PANEL
+========================================= */
+
+.cs-brand-panel {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-width: 0;
+  padding: 40px 60px;
+
+  background: linear-gradient(
+    145deg,
+    #0b2538 0%,
+    #103e4a 60%,
+    #115e59 100%
+  );
+
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* Decorative background circles */
+
+.cs-brand-panel::before {
+  content: "";
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  top: -200px;
+  right: -200px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.cs-brand-panel::after {
+  content: "";
+  position: absolute;
+
+  width: 400px;
+  height: 400px;
+
+  bottom: -200px;
+  left: -150px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   BRAND LOGO
+========================================= */
+
+.cs-brand {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cs-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 50px;
+  height: 50px;
+
+  flex-shrink: 0;
+
+  background: rgba(94, 234, 212, 0.12);
+  border: 1px solid rgba(94, 234, 212, 0.15);
+  border-radius: 14px;
+
+  color: #5eead4;
+}
+
+.cs-logo svg {
+  width: 28px;
+  height: 28px;
+}
+
+.cs-brand h1 {
+  margin: 0;
+
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+
+  color: #ffffff;
+}
+
+.cs-brand p {
+  margin: 3px 0 0;
+
+  font-size: 12px;
+  font-weight: 400;
+
+  color: #a5c9ce;
+}
+
+/* =========================================
+   BRAND CONTENT
+========================================= */
+
+.cs-brand-content {
+  position: relative;
+  z-index: 1;
+
+  margin: auto 0;
+  padding: 35px 0;
+}
+
+/* Healthcare symbol */
+
+.cs-healthcare-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 105px;
+  height: 105px;
+
+  margin-bottom: 30px;
+
+  background: rgba(94, 234, 212, 0.08);
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  border-radius: 26px;
+
+  color: #5eead4;
+}
+
+.cs-healthcare-symbol svg {
+  width: 60px;
+  height: 60px;
+  stroke-width: 1.5;
+}
+
+/* Main heading */
+
+.cs-brand-content h2 {
+  margin: 0 0 22px;
+
+  font-size: clamp(30px, 3.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -1.5px;
+
+  color: #ffffff;
+}
+
+.cs-brand-content h2 span {
+  color: #5eead4;
+}
+
+/* Description */
+
+.cs-description {
+  max-width: 470px;
+
+  margin: 0 0 30px;
+
+  font-size: 15px;
+  line-height: 1.8;
+
+  color: #b9cdd5;
+}
+
+/* =========================================
+   HEALTHCARE FEATURES
+========================================= */
+
+.cs-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cs-features p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  color: #e2e8f0;
+}
+
+.cs-features svg {
+  width: 19px;
+  height: 19px;
+
+  flex-shrink: 0;
+
+  color: #5eead4;
+}
+
+/* =========================================
+   BRAND FOOTER
+========================================= */
+
+.cs-brand-footer {
+  position: relative;
+  z-index: 1;
+
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+  font-size: 12px;
+  font-weight: 400;
+
+  color: #94aebc;
+}
+
+/* =========================================
+   RIGHT LOGIN PANEL
+========================================= */
+
+.cs-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  padding: 40px;
+
+  background: #f8fafc;
+}
+
+.cs-login-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* =========================================
+   ADMINISTRATION PORTAL LABEL
+========================================= */
+
+.cs-portal-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 16px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  color: var(--login-primary);
+}
+
+.cs-portal-label svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Welcome heading */
+
+.cs-login-card h2 {
+  margin: 0 0 8px;
+
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -1px;
+
+  color: var(--login-heading);
+}
+
+.cs-subtitle {
+  margin: 0 0 28px;
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  color: var(--login-muted);
+}
+
+/* =========================================
+   FORM LABELS
+========================================= */
+
+.cs-login-page .cs-label {
+  display: block;
+
+  margin-bottom: 10px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: var(--login-text);
+}
+
+/* =========================================
+   ADMIN / SUPER ADMIN SELECTION
+========================================= */
+
+.cs-role-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  margin-bottom: 24px;
+}
+
+.cs-role-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  min-width: 0;
+  padding: 18px 10px;
+
+  border: 1px solid var(--login-border);
+  border-radius: 12px;
+
+  background: #ffffff;
+  color: #475569;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+.cs-role-card svg {
+  width: 24px;
+  height: 24px;
+
+  margin-bottom: 4px;
+}
+
+.cs-role-card strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cs-role-card small {
+  font-size: 11px;
+  font-weight: 400;
+
+  color: var(--login-muted);
+}
+
+.cs-role-card:hover {
+  background: #f0fdfa;
+  border-color: var(--login-primary);
+}
+
+.cs-role-card.selected {
+  background: #f0fdfa;
+
+  border-color: var(--login-primary);
+
+  color: var(--login-primary-dark);
+
+  box-shadow: 0 0 0 1px var(--login-primary);
+}
+
+.cs-role-card.selected small {
+  color: var(--login-primary-dark);
+}
+
+.cs-role-card:focus-visible {
+  outline: 2px solid var(--login-primary);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   FORM GROUPS
+========================================= */
+
+.cs-form-group {
+  margin-bottom: 20px;
+}
+
+.cs-login-page .cs-form-group > label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: var(--login-text);
+}
+
+/* =========================================
+   SHADCN INPUT GROUP
+========================================= */
+
+.cs-login-page .cs-shadcn-input {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  height: 49px;
+
+  border: 1px solid var(--login-border);
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  box-shadow: none;
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cs-login-page .cs-shadcn-input:hover {
+  border-color: #94a3b8;
+}
+
+.cs-login-page .cs-shadcn-input:focus-within {
+  border-color: var(--login-primary);
+
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+/* Input element */
+
+.cs-login-page .cs-shadcn-input input {
+  min-width: 0;
+  height: 100%;
+
+  font-size: 14px;
+  font-weight: 400;
+
+  color: #1e293b;
+  background: transparent;
+
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.cs-login-page .cs-shadcn-input input::placeholder {
+  color: #94a3b8;
+}
+
+/* Input icons */
+
+.cs-login-page .cs-shadcn-input svg {
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  color: var(--login-muted);
+}
+
+.cs-login-page .cs-shadcn-input:focus-within svg {
+  color: var(--login-primary);
+}
+
+/* Input addons */
+
+.cs-login-page [data-slot="input-group-addon"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Password visibility button */
+
+.cs-login-page .cs-shadcn-input button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 5px;
+
+  cursor: pointer;
+}
+
+.cs-login-page .cs-shadcn-input button:hover {
+  background: #f1f5f9;
+}
+
+/* =========================================
+   REMEMBER ME
+========================================= */
+
+.cs-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin: 4px 0 24px;
+}
+
+.cs-remember {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cs-login-page .cs-remember label {
+  margin: 0;
+
+  font-size: 13px;
+  font-weight: 400;
+
+  color: var(--login-muted);
+
+  cursor: pointer;
+}
+
+/* Shadcn checkbox */
+
+.cs-login-page .cs-remember [data-slot="checkbox"] {
+  width: 17px;
+  height: 17px;
+
+  flex-shrink: 0;
+
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+
+  background: #ffffff;
+
+  cursor: pointer;
+}
+
+/* Radix and Base UI checked states */
+
+.cs-login-page .cs-remember [data-state="checked"],
+.cs-login-page .cs-remember [data-slot="checkbox"][data-checked] {
+  background: var(--login-primary);
+  border-color: var(--login-primary);
+
+  color: #ffffff;
+}
+
+.cs-login-page .cs-remember [data-slot="checkbox"]:focus-visible {
+  outline: 2px solid var(--login-primary);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   SIGN IN BUTTON
+========================================= */
+
+.cs-login-page .cs-login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  height: 50px;
+
+  padding: 0 20px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: linear-gradient(
+    135deg,
+    #0d9488,
+    #0f766e
+  );
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cs-login-page .cs-login-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cs-login-page .cs-login-button:hover {
+  background: linear-gradient(
+    135deg,
+    #0f766e,
+    #115e59
+  );
+
+  box-shadow: 0 5px 15px rgba(13, 148, 136, 0.2);
+}
+
+.cs-login-page .cs-login-button:active {
+  transform: scale(0.99);
+}
+
+.cs-login-page .cs-login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   SECURITY NOTE
+========================================= */
+
+.cs-security-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  margin-top: 26px;
+  padding-top: 20px;
+
+  border-top: 1px solid #e2e8f0;
+
+  font-size: 12px;
+  font-weight: 400;
+
+  color: #94a3b8;
+}
+
+.cs-security-note svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .cs-login-page {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cs-brand-panel {
+    padding: 35px;
+  }
+
+  .cs-form-panel {
+    padding: 30px;
+  }
+
+  .cs-brand-content h2 {
+    font-size: 34px;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+
+  .cs-login-page {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+
+    height: 100dvh;
+  }
+
+  .cs-brand-panel {
+    padding: 22px 25px;
+  }
+
+  .cs-brand-content,
+  .cs-brand-footer {
+    display: none;
+  }
+
+  .cs-brand h1 {
+    font-size: 23px;
+  }
+
+  .cs-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .cs-form-panel {
+    align-items: flex-start;
+    padding: 35px 24px;
+  }
+
+  .cs-login-card {
+    max-width: 440px;
+  }
+
+  .cs-login-card h2 {
+    font-size: 28px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 380px) {
+
+  .cs-form-panel {
+    padding: 25px 16px;
+  }
+
+  .cs-role-container {
+    gap: 8px;
+  }
+
+  .cs-role-card {
+    padding: 14px 8px;
+  }
+
+  .cs-role-card strong {
+    font-size: 12px;
+  }
+
+  .cs-subtitle {
+    font-size: 13px;
+  }
+
+}
