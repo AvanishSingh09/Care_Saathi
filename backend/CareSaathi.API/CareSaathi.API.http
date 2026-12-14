@@ -28,3 +28,12 @@ Content-Type: application/json
 
 ### Delete country
 DELETE {{baseUrl}}/api/country/2
+
+### Authorisation
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "avanish@caresaathi.com",
+    "password": "Avanish@TalentAxis"
+}

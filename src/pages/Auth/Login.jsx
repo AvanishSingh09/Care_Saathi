@@ -1,6 +1,6 @@
-import { useState, useRef } from "react";
+import { useState, useRef,useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-
+import { useAuth } from "../../context/AuthContext";
 import {
   FiMail,
   FiLock,
@@ -28,11 +28,16 @@ import {
   showWarning,
   showSuccess
 } from "../../utils/alert";
-
-
 import "./Login.css";
 
+
+
 export default function Login() {
+  
+
+ const { login, isAuthenticated } = useAuth();
+  
+  const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
 
@@ -64,57 +69,66 @@ export default function Login() {
   }
 
   // Form validation
-  async function handleSubmit(e) {
-    e.preventDefault();
+   async function handleSubmit(e) {
 
-    const email = form.email.trim();
-    const password = form.password;
+  e.preventDefault();
 
-    // Email required
-    if (!email) {
-      await showWarning(
-        "Validation Error",
-        "Email address is required."
-      );
+  if (loading) return;
 
-      emailRef.current?.focus();
-      return;
-    }
-
-    // Email format validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!emailRegex.test(email)) {
-      await showWarning(
-        "Invalid Email",
-        "Please enter a valid email address."
-      );
-
-      emailRef.current?.focus();
-      return;
-    }
-
-    // Password required
-    if (!password.trim()) {
-      await showWarning(
-        "Validation Error",
-        "Password is required."
-      );
-
-      passwordRef.current?.focus();
-      return;
-    }
-
-    // Temporary frontend login
-    await showSuccess(
-      "Validation Successful",
-      "Welcome to CareSaathi!"
-    );
-
-    navigate("/country-master", { replace: true });
+  if (!form.email.trim()) {
+    showWarning("Email is required.");
+    return;
   }
 
-  // Keep your existing return and JSX below
+  if (!form.password) {
+    showWarning("Password is required.");
+    return;
+  }
+
+  try {
+
+    setLoading(true);
+
+    await login({
+      email: form.email.trim(),
+      password: form.password
+    });
+
+    showSuccess("Login successful.");
+
+  } catch (error) {
+
+    const response = error.response?.data;
+
+    const validationMessage = response?.errors
+      ? Object.values(response.errors).flat().join("\n")
+      : null;
+
+    showWarning(
+      validationMessage ||
+      response?.message ||
+      error.message ||
+      "Login failed. Please try again."
+    );
+
+  } finally {
+
+    setLoading(false);
+
+  }
+}
+    useEffect(() => {
+
+      if (isAuthenticated) {
+        navigate("/country-master", {
+          replace: true
+        });
+      }
+
+    }, [isAuthenticated, navigate]);
+   
+
+
   return (
     <div className="cs-login-page">
 
@@ -335,10 +349,9 @@ export default function Login() {
   <Button
     type="submit"
     className="cs-login-button"
+      disabled={loading}
   >
-    Sign in as {
-      role === "admin" ? "Admin" : "Super Admin"
-    }
+     {loading ? "Signing in..." : "Sign In"}
 
     <FiArrowRight />
 

@@ -34,8 +34,8 @@ public class CountryController : ControllerBase
         var country = await _context.Countries.FindAsync(id);
 
         if (country == null)
-            return NotFound(new { message = "Country not found." });
-
+            return NotFound(new { message = "Country not found" 
+            });         
         return Ok(country);
     }
 

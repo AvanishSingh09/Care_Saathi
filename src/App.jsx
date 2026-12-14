@@ -6,9 +6,12 @@ import CountryMaster from "./pages/CountryMaster/CountryMaster";
 import { StateMaster } from "./pages/StateMaster/StateMaster";
 import GroupMenuAccess from "./pages/UserManagement/GroupMenuAccess/GroupMenuAccess";
 
-import Login from "./Pages/Auth/Login";
+import Login from "./pages/Auth/Login";
 
 import { PermissionProvider } from "./context/PermissionContext";
+import { AuthProvider } from "./context/AuthContext";
+
+import AuthGuard from "./Components/AuthGuard";
 
 import {
   SidebarProvider,
@@ -66,6 +69,7 @@ function AppContent() {
 /* ─── Dashboard Layout ───────────────────── */
 
 function DashboardLayout() {
+
   return (
     <SidebarProvider
       defaultOpen={false}
@@ -80,45 +84,59 @@ function DashboardLayout() {
 /* ─── Application Routes ──────────────────── */
 
 function App() {
+
   return (
-    <PermissionProvider>
+    <AuthProvider>
 
-      <Routes>
+      <PermissionProvider>
 
-        {/* Landing / Login Page */}
-        <Route path="/" element={<Login />} />
+        <Routes>
 
-        <Route path="/login" element={<Login />} />
+          {/* Public Routes */}
 
-        {/* Dashboard Pages */}
-        <Route element={<DashboardLayout />}>
+          <Route path="/" element={<Login />} />
+
+          <Route path="/login" element={<Login />} />
+
+
+          {/* Authentication Protected Routes */}
+
+          <Route element={<AuthGuard />}>
+
+            <Route element={<DashboardLayout />}>
+
+              <Route
+                path="/country-master"
+                element={<CountryMaster />}
+              />
+
+              <Route
+                path="/state-master"
+                element={<StateMaster />}
+              />
+
+              <Route
+                path="/group-menu-access"
+                element={<GroupMenuAccess />}
+              />
+
+            </Route>
+
+          </Route>
+
+
+          {/* Invalid Route */}
 
           <Route
-            path="/country-master"
-            element={<CountryMaster />}
+            path="*"
+            element={<h2>404 - Page Not Found</h2>}
           />
 
-          <Route
-            path="/state-master"
-            element={<StateMaster />}
-          />
+        </Routes>
 
-          <Route
-            path="/group-menu-access"
-            element={<GroupMenuAccess />}
-          />
+      </PermissionProvider>
 
-        </Route>
-
-        {/* Invalid Route */}
-        <Route
-          path="*"
-          element={<h2>404 - Page Not Found</h2>}
-        />
-
-      </Routes>
-
-    </PermissionProvider>
+    </AuthProvider>
   );
 }
 
