@@ -59,8 +59,6 @@ function StateModal({
 
   }, [countries]);
 
-  console.table(countries);
-  console.table(countryOptions);
 
   // Update form fields
   function handleFieldChange(field, value) {
@@ -119,6 +117,13 @@ function StateModal({
         countryRef
       );
 
+    }
+
+    if (name.length > 100) {
+      return fieldWarning(
+        "Maximum 100 characters allowed",
+        nameRef
+      );
     }
 
     // Check selected country against displayed text
@@ -227,35 +232,34 @@ function StateModal({
   }
 
   // Submit form
-  async function handleSubmit(e) {
+ async function handleSubmit(e) {
 
-    e.preventDefault();
+  e.preventDefault();
 
-    if (submittingRef.current) return;
+  if (submittingRef.current) return;
 
-    submittingRef.current = true;
+  submittingRef.current = true;
 
-    try {
+  try {
 
-      const isValid = await validate();
+    const isValid = await validate();
 
-      if (isValid !== true) return;
+    if (isValid !== true) return;
 
-      await onSave({
-        countryId: form.countryId,
-        code: form.code.trim().toUpperCase(),
-        name: form.name.trim().toUpperCase(),
-        active: form.active
-      });
+    await onSave({
+      countryId: Number(form.countryId),
+      code: form.code.trim().toUpperCase(),
+      name: form.name.trim().toUpperCase(),
+      active: form.active
+    });
 
-    } finally {
+  } finally {
 
-      submittingRef.current = false;
-
-    }
+    submittingRef.current = false;
 
   }
 
+}
   return (
 
     <CommonModal

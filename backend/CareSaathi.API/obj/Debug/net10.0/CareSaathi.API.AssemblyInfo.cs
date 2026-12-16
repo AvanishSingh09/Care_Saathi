@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CareSaathi.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1d9b20ffa9d65bfa141ed9e24e2902b375e207bd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e266c3a6a386cfb7092220b07c3b321853654c9e")]
 [assembly: System.Reflection.AssemblyProductAttribute("CareSaathi.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CareSaathi.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,0 +1,53 @@
+@baseUrl = http://localhost:5000
+@stateId = 1
+
+### Login
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "avanish@caresaathi.com",
+    "password": "YOUR_PASSWORD"
+}
+
+
+### Get all states
+GET {{baseUrl}}/api/state
+Authorization: Bearer {{login.response.body.$.token}}
+
+
+### Add state
+POST {{baseUrl}}/api/state
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+    "countryId": 1,
+    "code": "UP",
+    "name": "UTTAR PRADESH",
+    "active": true
+}
+
+
+### Get state by ID
+GET {{baseUrl}}/api/state/{{stateId}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+
+### Update state
+PUT {{baseUrl}}/api/state/{{stateId}}
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+    "countryId": 1,
+    "code": "UP",
+    "name": "UTTAR PRADESH",
+    "active": false
+}
+
+
+### Delete state
+DELETE {{baseUrl}}/api/state/{{stateId}}
+Authorization: Bearer {{login.response.body.$.token}}

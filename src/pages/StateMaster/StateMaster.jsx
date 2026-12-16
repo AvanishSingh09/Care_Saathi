@@ -1,17 +1,10 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 
 import { useDebounce } from "use-debounce";
 
 import {
-  loadData,
-  loadStates,
-  saveStates,
-  nextId,
-  todayStr
-} from "../../utils/storage";
-
-import {
   showSuccess,
+  showWarning,
   confirmDelete
 } from "../../utils/alert";
 
@@ -33,6 +26,18 @@ import {
 import { StateModal } from "./StateModal";
 
 import { exportToExcel } from "../../utils/export";
+
+import {
+  getStates,
+  addState,
+  updateState,
+  deleteState
+} from "../../api/StateApi";
+
+import { getCountries } from "../../api/CountryApi";
+
+
+
 const FILTER_FIELDS = [
   "All",
   "Country Name",
@@ -74,8 +79,71 @@ const MATCHERS = {
 
 
 function StateMaster() {
+    
    
-  function handleSort(key) {
+const [data, setData] = useState([]);
+
+const [countries, setCountries] = useState([]);
+
+const [loading, setLoading] = useState(false);
+
+const [search, setSearch] = useState("");
+
+const [filterField, setFilterField] = useState("All");
+
+const [filterType, setFilterType] = useState("Contains");
+
+const [debouncedSearch] = useDebounce(search, 400);
+
+const [sortKey, setSortKey] = useState("");
+
+const [sortDir, setSortDir] = useState("asc");
+
+const [page, setPage] = useState(1);
+
+const [rowsPerPage, setRowsPerPage] = useState(10);
+
+const [modal, setModal] = useState(null);
+
+
+  async function fetchData() {
+
+    try {
+
+      setLoading(true);
+
+      const [stateResponse, countryResponse] =
+        await Promise.all([
+          getStates(),
+          getCountries()
+        ]);
+
+      setData(stateResponse.data);
+      setCountries(countryResponse.data);
+    } catch (error) {
+
+      showWarning(
+        error.response?.data?.message ||
+        "Failed to fetch records."
+      );
+
+    } finally {
+
+      setLoading(false);
+
+    }
+  }
+  
+
+  useEffect(() => {
+
+    fetchData();
+
+  }, []);
+
+
+
+function handleSort(key) {
 
   if (sortKey === key) {
 
@@ -91,56 +159,12 @@ function StateMaster() {
 
   }
 }
-
-  const [data, setData] = useState(
-    () => loadStates()
-  );
-
-  const [countries] = useState(
-    () => loadData()
-  );
-
-  const [search, setSearch] = useState("");
-
-  const [filterField, setFilterField] = useState("All");
-
-  const [filterType, setFilterType] = useState("Contains");
-
-  const [debouncedSearch] = useDebounce(search, 400);
-
-  const [sortKey, setSortKey] = useState("");
-
-  const [sortDir, setSortDir] = useState("asc");
-
-  const [page, setPage] = useState(1);
-
-  const [rowsPerPage, setRowsPerPage] = useState(10);
-
-  const [modal, setModal] = useState(null);
   
-  //staterecords with count
-  const stateRows = useMemo(() => {
-
-  return data.map(state => {
-
-    const country = countries.find(
-      c => c.id === state.countryId
-    );
-
-    return {
-      ...state,
-      countryName: country?.name ?? "Unknown Country"
-    };
-
-  });
-
-}, [data, countries]);
+ const stateRows = data; 
   
-  function persist(newData) {
-  saveStates(newData);
-  setData(newData);
-  }
-  function handleAdd() {
+
+function handleAdd() {
+   if (loading) return;
   setModal({ mode: "add" });
   }
 
@@ -156,8 +180,9 @@ function StateMaster() {
     mode: "edit",
     record: originalRecord
   });
+}
 
-  }
+ ///delete
   async function handleDelete(id) {
 
   const record = data.find(r => r.id === id);
@@ -169,9 +194,15 @@ function StateMaster() {
     record.name
   );
 
-  if (result.isConfirmed) {
+  if (!result.isConfirmed) return;
 
-    persist(data.filter(r => r.id !== id));
+  try {
+
+    await deleteState(id);
+
+    setData(prev =>
+      prev.filter(row => row.id !== id)
+    );
 
     setPage(1);
 
@@ -179,52 +210,87 @@ function StateMaster() {
       `"${record.name}" deleted successfully!`
     );
 
-  }
- }
+  } catch (error) {
 
-    /*--handle save--*/
-   function handleSave(form) {
-
-  const today = todayStr();
-
-  const isAdd = modal.mode === "add";
-
-  let newData;
-
-  if (isAdd) {
-
-    const newRow = {
-      ...form,
-      id: nextId(data),
-      createdDate: today,
-      modifiedDate: "-"
-    };
-
-    newData = [newRow, ...data];
-
-  } else {
-
-    newData = data.map(r =>
-      r.id === modal.record.id
-        ? {
-            ...r,
-            ...form,
-            modifiedDate: today
-          }
-        : r
+    showWarning(
+      error.response?.data?.message ||
+      "Failed to delete State."
     );
 
   }
 
-  persist(newData);
+}
 
-  showSuccess(
-    `"${form.name}" ${isAdd ? "added" : "updated"} successfully!`
-  );
+    /*--handle save--*/
+ async function handleSave(form) {
 
-  setModal(null);
+  const isAdd = modal.mode === "add";
+
+  const payload = {
+    countryId: Number(form.countryId),
+    code: form.code.trim().toUpperCase(),
+    name: form.name.trim().toUpperCase(),
+    active: form.active
+  };
+
+  try {
+
+    if (isAdd) {
+
+      const response = await addState(payload);
+
+      setData(prev => [
+        response.data,
+        ...prev
+      ]);
+
+    } else {
+
+      const response = await updateState(
+        modal.record.id,
+        payload
+      );
+
+      setData(prev =>
+        prev.map(row =>
+          row.id === modal.record.id
+            ? response.data
+            : row
+        )
+      );
+
+    }
+
+    setPage(1);
+
+    setModal(null);
+
+    showSuccess(
+      `"${form.name}" ${isAdd ? "added" : "updated"} successfully!`
+    );
+
+    return true;
+
+  } catch (error) {
+
+    const response = error.response?.data;
+
+    const validationMessage = response?.errors
+      ? Object.values(response.errors).flat().join("\n")
+      : null;
+
+    showWarning(
+      validationMessage ||
+      response?.message ||
+      "Failed to save State."
+    );
+
+    return false;
+
   }
-  
+
+}
+
   /* Filtering and searching */
   const filtered = useMemo(() => {
 
@@ -405,6 +471,15 @@ function handleRowsChange(val) {
 
 
       <div className="table-wrap">
+            
+        {loading ? (
+
+          <div className="p-6 text-center">
+            Loading records...
+          </div>
+
+        ) : (
+
 
         <CommonTable
 
@@ -422,8 +497,8 @@ function handleRowsChange(val) {
 
           handleDelete={handleDelete}
 
-        />
-
+         />
+        )}
       </div>
 
 

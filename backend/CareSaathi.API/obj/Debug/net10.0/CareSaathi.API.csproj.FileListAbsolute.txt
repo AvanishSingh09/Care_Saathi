@@ -146,3 +146,4 @@ C:\Users\singh\TA_CRUD\backend\CareSaathi.API\bin\Debug\net10.0\Microsoft.Identi
 C:\Users\singh\TA_CRUD\backend\CareSaathi.API\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 C:\Users\singh\TA_CRUD\backend\CareSaathi.API\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
 C:\Users\singh\TA_CRUD\backend\CareSaathi.API\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\singh\TA_CRUD\backend\CareSaathi.API\bin\Debug\net10.0\Properties\launcSettings.json
