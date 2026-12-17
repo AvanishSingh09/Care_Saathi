@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-
+using CareSaathi.API.Constants;
 using CareSaathi.API.Data;
 using CareSaathi.API.Models;
 using CareSaathi.API.Services;
@@ -41,6 +41,9 @@ builder.Services.AddAuthentication(
     options.TokenValidationParameters =
         new TokenValidationParameters
         {
+            RoleClaimType = "role",
+            NameClaimType = "name",   
+
             ValidateIssuer = true,
 
             ValidateAudience = true,
@@ -66,15 +69,25 @@ builder.Services.AddAuthentication(
                 SecurityAlgorithms.HmacSha256
             },
 
-            RoleClaimType = "role",
-
-            NameClaimType = "name",
-
             ClockSkew = TimeSpan.Zero
         };
 });
 
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("SuperAdminOnly", policy =>
+    {
+        policy.RequireRole(UserRole.SuperAdmin);
+    });
+
+    options.AddPolicy("AdminAccess", policy =>
+    {
+        policy.RequireRole(
+            UserRole.Admin,
+            UserRole.SuperAdmin
+        );
+    });
+});
 
 // CORS
 builder.Services.AddCors(options =>

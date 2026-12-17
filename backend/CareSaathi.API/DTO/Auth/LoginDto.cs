@@ -12,4 +12,8 @@ public class LoginDto
     [Required]
     [MaxLength(128)]
     public string Password { get; set; } = string.Empty;
+
+    [Required]
+    [MaxLength(30)]
+    public string Role { get; set; } = string.Empty;
 }

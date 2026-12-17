@@ -34,15 +34,15 @@ import "./Login.css";
 
 export default function Login() {
   
-
- const { login, isAuthenticated } = useAuth();
+  
+  const { login, isAuthenticated } = useAuth();
   
   const [loading, setLoading] = useState(false);
-
+  
   const navigate = useNavigate();
-
+  
   // Account type
-  const [role, setRole] = useState("admin");
+  const [role, setRole] = useState("Admin");
 
   // Password visibility
   const [showPassword, setShowPassword] = useState(false);
@@ -91,7 +91,8 @@ export default function Login() {
 
     await login({
       email: form.email.trim(),
-      password: form.password
+      password: form.password,
+      role: role
     });
 
     showSuccess("Login successful.");
@@ -222,7 +223,7 @@ export default function Login() {
       className={`cs-role-card ${
         role === "admin" ? "selected" : ""
       }`}
-      onClick={() => setRole("admin")}
+      onClick={() => setRole("Admin")}
     >
       <FiUser />
       <strong>Admin</strong>
@@ -235,7 +236,7 @@ export default function Login() {
       className={`cs-role-card ${
         role === "superadmin" ? "selected" : ""
       }`}
-      onClick={() => setRole("superadmin")}
+      onClick={() => setRole("superAdmin")}
     >
       <FiShield />
       <strong>Super Admin</strong>

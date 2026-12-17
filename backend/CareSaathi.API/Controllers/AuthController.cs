@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
-
+using CareSaathi.API.Constants;
 using CareSaathi.API.Data;
 using CareSaathi.API.Models;
 using CareSaathi.API.DTOs.Auth;
@@ -35,13 +35,24 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> Login(
         [FromBody] LoginDto dto)
     {
+        if (dto.Role != UserRole.Admin &&
+        dto.Role != UserRole.SuperAdmin)
+        {
+            return BadRequest(new
+            {
+                message = "Invalid account type selected."
+            });
+        }
+
+
         var email = dto.Email.Trim().ToLowerInvariant();
+
 
         var user = await _context.Users
             .FirstOrDefaultAsync(u => u.Email == email);
 
         if (user == null || !user.Active)
-        {
+         {
             return Unauthorized(new
             {
                 message = "Invalid email or password."
@@ -74,6 +85,15 @@ public class AuthController : ControllerBase
 
             await _context.SaveChangesAsync();
         }
+         
+          if (user.Role != dto.Role)
+            {
+                return Unauthorized(new
+                {
+                    message = "Invalid credentials or selected account type."
+                });
+            }
+
 
         var (token, expiresAt) =
             _jwtService.GenerateToken(user);

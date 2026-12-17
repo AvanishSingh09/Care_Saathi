@@ -2,11 +2,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using CareSaathi.API.Models;
 using CareSaathi.API.Data;
-
+using Microsoft.AspNetCore.Authorization;
 namespace CareSaathi.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize(Policy = "AdminAccess")]
 public class CountryController : ControllerBase
 {
     private readonly AppDbContext _context;
@@ -128,6 +129,7 @@ public class CountryController : ControllerBase
 
     // DELETE COUNTRY
     [HttpDelete("{id:int}")]
+    [Authorize(Policy = "SuperAdminOnly")]
     public async Task<IActionResult> DeleteCountry(int id)
     {
         var country = await _context.Countries.FindAsync(id);

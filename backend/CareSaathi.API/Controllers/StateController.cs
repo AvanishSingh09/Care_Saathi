@@ -10,7 +10,7 @@ namespace CareSaathi.API.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize]
+[Authorize(Policy = "AdminAccess")]
 public class StateController : ControllerBase
 {
     private readonly AppDbContext _context;
@@ -78,7 +78,6 @@ public class StateController : ControllerBase
 
     // ADD STATE
     [HttpPost]
-    [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> AddState(
         [FromBody] StateDto dto)
     {
@@ -143,7 +142,6 @@ public class StateController : ControllerBase
 
     // UPDATE STATE
     [HttpPut("{id:int}")]
-    [Authorize(Roles = "Admin,SuperAdmin")]
     public async Task<IActionResult> UpdateState(
         int id,
         [FromBody] StateDto dto)
@@ -210,7 +208,7 @@ public class StateController : ControllerBase
 
     // DELETE STATE
     [HttpDelete("{id:int}")]
-    [Authorize(Roles = "Admin,SuperAdmin")]
+    [Authorize(Policy = "SuperAdminOnly")]
     public async Task<IActionResult> DeleteState(int id)
     {
         var state = await _context.States.FindAsync(id);
