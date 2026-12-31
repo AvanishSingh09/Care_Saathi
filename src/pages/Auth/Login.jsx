@@ -219,9 +219,9 @@ export default function Login() {
 
     <button
       type="button"
-      aria-pressed={role === "admin"}
+      aria-pressed={role === "Admin"}
       className={`cs-role-card ${
-        role === "admin" ? "selected" : ""
+        role === "Admin" ? "selected" : ""
       }`}
       onClick={() => setRole("Admin")}
     >
@@ -232,11 +232,11 @@ export default function Login() {
 
     <button
       type="button"
-      aria-pressed={role === "superadmin"}
+      aria-pressed={role === "SuperAdmin"}
       className={`cs-role-card ${
-        role === "superadmin" ? "selected" : ""
+        role === "SuperAdmin" ? "selected" : ""
       }`}
-      onClick={() => setRole("superAdmin")}
+      onClick={() => setRole("SuperAdmin")}
     >
       <FiShield />
       <strong>Super Admin</strong>
